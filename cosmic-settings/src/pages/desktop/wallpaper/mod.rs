@@ -294,6 +294,8 @@ impl Default for Page {
         let config = Config::new();
         let selected_rotation = Self::get_selected_rotation(config.rotation_frequency);
 
+        let mut outputs = SingleSelectModel::default();
+        outputs.text_ellipsize_end();
         let mut page = Page {
             entity: page::Entity::null(),
             on_enter_handle: None,
@@ -333,7 +335,7 @@ impl Default for Page {
             color_model: ColorPickerModel::new(fl!("hex"), fl!("rgb"), None, Some(Color::WHITE)),
             config,
             fit_options: vec![fl!("fill"), fl!("fit-to-screen")],
-            outputs: SingleSelectModel::default(),
+            outputs,
             rotation_options: vec![
                 // FIX: fluent is inserting extra unicode characters in formatting
                 fl!("x-minutes", number = 5)
@@ -1396,7 +1398,6 @@ pub fn settings() -> Section<crate::pages::Message> {
             } else if page.show_tab_bar {
                 let element = tab_bar::horizontal(&page.outputs)
                     .button_alignment(Alignment::Center)
-                    .ellipsize(Ellipsize::End(EllipsizeHeightLimit::Lines(1)))
                     .on_activate(Message::Output);
 
                 children.push(element.into());

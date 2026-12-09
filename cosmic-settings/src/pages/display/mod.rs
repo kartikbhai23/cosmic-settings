@@ -156,10 +156,12 @@ pub struct Page {
 
 impl Default for Page {
     fn default() -> Self {
+        let mut display_tabs = segmented_button::SingleSelectModel::default();
+        display_tabs.text_ellipsize_end();
         Self {
             refreshing_page: Arc::new(AtomicBool::new(false)),
             list: List::default(),
-            display_tabs: segmented_button::SingleSelectModel::default(),
+            display_tabs,
             mirror_map: SecondaryMap::new(),
             mirror_menu: widget::dropdown::multi::model(),
             active_display: OutputKey::default(),
@@ -1370,7 +1372,6 @@ pub fn display_configuration() -> Section<crate::pages::Message> {
             if page.list.outputs.len() > 1 {
                 let display_switcher = tab_bar::horizontal(&page.display_tabs)
                     .button_alignment(Alignment::Center)
-                    .ellipsize(Ellipsize::End(EllipsizeHeightLimit::Lines(1)))
                     .on_activate(Message::Display);
 
                 let mut display_enable = if page
